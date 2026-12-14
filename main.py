@@ -50,5 +50,27 @@ def main():
     print(text)
 
 
+METHOD_STEPS = (
+    ("frame", "state what the copycat is trying to match"),
+    ("notes", "name the notes that do the matching"),
+    ("method", "give the steps in the order they are used"),
+    ("wear", "describe how the result wears over time"),
+    ("verdict", "close with the final judgement"),
+)
+
+
+def method_step_names():
+    """Return the METHOD step names in presentation order."""
+    return tuple(name for name, _purpose in METHOD_STEPS)
+
+
+def _check_method_steps():
+    """Fail loudly if the named METHOD steps drift out of shape."""
+    names = method_step_names()
+    assert len(names) == len(set(names)), "METHOD step names must be unique"
+    assert all(purpose for _name, purpose in METHOD_STEPS)
+
+
 if __name__ == "__main__":
+    _check_method_steps()
     main()
